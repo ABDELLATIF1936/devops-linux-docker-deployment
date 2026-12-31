@@ -2,7 +2,12 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 class SimpleHandler(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.path == "/health":
+        if self.path == "/":
+            self.send_response(200)
+            self.send_header("Content-type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write("<h1>Bienvenue sur Projet 1 ! 🚀</h1>".encode("utf-8"))
+        elif self.path == "/health":
             self.send_response(200)
             self.send_header("Content-type", "text/plain")
             self.end_headers()
